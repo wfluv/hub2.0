@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://vvntxxbsbormisdjzlil.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Таблица · Personal Hub</title>
+<link rel="stylesheet" href="table.css?v=editable-rows">
+<script src="table.js" defer></script>
+<script src="vendor/supabase-2.120.0.js" defer></script>
+<script src="config.js" defer></script>
+<script src="cloud.js" defer></script>
+</head>
+<body>
+<section id="sign-in" class="auth-pane" aria-labelledby="auth-heading">
+<h1 id="auth-heading">Personal Hub</h1>
+<form id="auth-form">
+<label>Почта<input name="email" type="email" autocomplete="username" required></label>
+<label>Пароль<input name="password" type="password" autocomplete="current-password" required></label>
+<button type="submit">Войти</button>
+</form>
+<p id="auth-status" role="status"></p>
+</section>
+<div id="workspace" hidden>
+<header class="top">
+<div class="account">
+<button id="total" type="button" aria-expanded="false" aria-controls="breakdown">
+<span>Общий счёт</span><strong>—</strong>
+</button>
+<section id="breakdown" aria-labelledby="breakdown-label" hidden>
+<p id="breakdown-label">Деньги по счетам</p>
+
+<p class="sample">Расчёт баланса ещё не подключён.</p>
+</section>
+</div>
+<div class="session-controls"><button type="button" id="sign-out">Выйти</button></div>
+</header>
+<main>
+<div class="grid-actions"><button type="button" id="add-column" hidden>＋ Столбец</button><span id="column-status" class="visually-hidden" role="status"></span></div>
+<div class="grid-scroll"><table id="column-grid" aria-label="Финансовая таблица"><colgroup><col><col><col><col><col class="grid-extension"></colgroup><thead><tr><th scope="col"></th><th scope="col"></th><th scope="col"></th><th scope="col"></th><th class="grid-extension" aria-hidden="true"></th></tr></thead><tbody>
+<tr><td></td><td></td><td></td><td></td><td class="grid-extension" aria-hidden="true"></td></tr>
+<tr><td></td><td></td><td></td><td></td><td class="grid-extension" aria-hidden="true"></td></tr>
+<tr><td></td><td></td><td></td><td></td><td class="grid-extension" aria-hidden="true"></td></tr>
+<tr><td></td><td></td><td></td><td></td><td class="grid-extension" aria-hidden="true"></td></tr>
+<tr><td></td><td></td><td></td><td></td><td class="grid-extension" aria-hidden="true"></td></tr>
+</tbody></table></div>
+<button type="button" id="add-row" hidden>＋ Строка</button>
+<p class="demo"><span id="cloud-status" role="status">Подключение…</span> <button type="button" id="save-retry" hidden>Повторить</button></p>
+<p id="row-save-error" class="save-error" role="status" hidden></p>
+</main>
+<dialog id="column-picker" aria-labelledby="picker-title">
+<header class="picker-head">
+<h2 id="picker-title">Выберите значок</h2>
+<button type="button" id="picker-save" class="picker-done">Готово</button>
+</header>
+<div id="icon-preview" aria-hidden="true"></div>
+<div id="column-colors" class="color-palette" role="group" aria-label="Цвет значка"></div>
+<div id="column-icons" class="icon-palette" role="group" aria-label="Значки"></div>
+<div class="picker-foot">
+<label for="column-width">Ширина</label>
+<input id="column-width" type="number" inputmode="numeric" min="60" max="760" step="1">
+<span>пикс.</span>
+</div>
+</dialog>
+</div>
+</body></html>
